@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Foundry.Desktop</AssemblyName>
+    <RootNamespace>WhiteLightRising.Foundry</RootNamespace>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <!-- The package. Its assembly is Foundry.Desktop, which XAML in the apps refers to. -->
+  <PropertyGroup>
+    <PackageId>WhiteLightRising.Foundry.Desktop</PackageId>
+    <Description>The shared look, splash screen, launch screen and common windows of the Foundry Suite's WPF apps.</Description>
+    <PackageProjectUrl>https://github.com/stu-smith/FoundryDesktop</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/stu-smith/FoundryDesktop</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <DebugType>embedded</DebugType>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Not every public member and parameter needs a comment. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md;..\..\ASSETS.md;..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundry.Desktop.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Icons\*.png" />
+  </ItemGroup>
+
+</Project>

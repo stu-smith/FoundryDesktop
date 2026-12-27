@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="samples/Foundry.Gallery/Foundry.Gallery.csproj" />
+  <Project Path="src/Foundry.Desktop/Foundry.Desktop.csproj" />
+  <Project Path="tests/Foundry.Desktop.Tests/Foundry.Desktop.Tests.csproj" />
+</Solution>

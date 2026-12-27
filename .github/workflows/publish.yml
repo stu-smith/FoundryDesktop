@@ -1,0 +1,42 @@
+name: Publish
+
+# A tag such as v0.2.0 publishes that version to nuget.org.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write # nuget.org trusts this workflow by its identity, so no API key is kept here.
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check that the tag is the project's version
+        shell: pwsh
+        run: |
+          $version = dotnet msbuild src/Foundry.Desktop -getProperty:Version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "The tag is $env:GITHUB_REF_NAME but the project says $version." }
+
+      - name: Test
+        run: dotnet test Foundry.Desktop.slnx --configuration Release
+
+      - name: Pack
+        run: dotnet pack src/Foundry.Desktop --configuration Release --output package
+
+      - name: Sign in to nuget.org
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Publish
+        shell: pwsh
+        run: dotnet nuget push package/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }}

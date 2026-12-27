@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Authors>Stu Smith</Authors>
+    <Copyright>Copyright (c) 2026 Stu Smith</Copyright>
+    <!-- Warnings stop the build on the server, not while working. -->
+    <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>
