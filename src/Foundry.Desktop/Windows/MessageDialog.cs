@@ -46,10 +46,20 @@ public static class MessageDialog
             _ => SaveAnswer.Cancel,
         };
 
-    /// <summary>Asks for a line of text; null if cancelled.</summary>
-    public static string? Prompt(Window? owner, string title, string message, string initial = "")
+    /// <summary>Asks for text; null if cancelled.</summary>
+    /// <param name="multiline">For several lines: a taller box, in which Enter starts a new line and Ctrl+Enter accepts.</param>
+    public static string? Prompt(Window? owner, string title, string message, string initial = "", bool multiline = false)
     {
         TextBox box = new() { Text = initial, MinHeight = 26, Margin = new Thickness(0, 14, 0, 0) };
+        if (multiline)
+        {
+            box.AcceptsReturn = true;
+            box.TextWrapping = TextWrapping.Wrap;
+            box.Height = 160;
+            box.VerticalContentAlignment = VerticalAlignment.Top;
+            box.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+        }
+
         box.Loaded += (_, _) =>
         {
             box.Focus();
@@ -59,7 +69,7 @@ public static class MessageDialog
     }
 
     /// <summary>Shows text to read or copy, such as a command, a log or licences.</summary>
-    public static void ShowText(Window? owner, string title, string message, string text)
+    public static void ShowText(Window? owner, string title, string message, string text, double height = 280, double width = 640)
     {
         TextBox box = new()
         {
@@ -68,12 +78,12 @@ public static class MessageDialog
             TextWrapping = TextWrapping.Wrap,
             FontFamily = new FontFamily("Cascadia Mono, Consolas"),
             FontSize = 11,
-            Height = 280,
+            Height = height,
             VerticalContentAlignment = VerticalAlignment.Top,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             Margin = new Thickness(0, 14, 0, 0),
         };
-        Build(owner, title, message, box, ["Close"], ("Copy", () => Copy(text)));
+        Build(owner, title, message, box, ["Close"], ("Copy", () => Copy(text)), width);
     }
 
     private static void Copy(string text)
@@ -88,12 +98,12 @@ public static class MessageDialog
         }
     }
 
-    private static int Build(Window? owner, string title, string message, TextBox? box, string[] buttons, (string Text, Action Do)? extra = null)
+    private static int Build(Window? owner, string title, string message, TextBox? box, string[] buttons, (string Text, Action Do)? extra = null, double wideWidth = 640)
     {
         int pressed = -1;
         Window dialog = new() { Title = title };
-        bool wide = box is { IsReadOnly: true } || message.Length > 400;
-        Parts.SetUp(dialog, owner, wide ? 640 : 460);
+        bool wide = box is { IsReadOnly: true } or { AcceptsReturn: true } || message.Length > 400;
+        Parts.SetUp(dialog, owner, wide ? wideWidth : 460);
 
         StackPanel row = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };
         if (extra is { } more)
@@ -125,6 +135,17 @@ public static class MessageDialog
         if (box is not null) layout.Children.Add(Parts.Docked(box, Dock.Bottom));
         layout.Children.Add(new ScrollViewer { Content = words, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
         dialog.Content = layout;
+        if (box is { AcceptsReturn: true })
+        {
+            box.PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key != Key.Enter || Keyboard.Modifiers != ModifierKeys.Control) return;
+                e.Handled = true;
+                pressed = 0;
+                dialog.Close();
+            };
+        }
+
         dialog.ShowDialog();
         return pressed;
     }

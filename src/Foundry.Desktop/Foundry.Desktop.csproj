@@ -9,7 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Foundry.Desktop</AssemblyName>
     <RootNamespace>WhiteLightRising.Foundry</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
   </PropertyGroup>
 
   <!-- The package. Its assembly is Foundry.Desktop, which XAML in the apps refers to. -->

@@ -518,7 +518,7 @@
                                   Visibility="Collapsed" />
                             <ContentPresenter Grid.Column="1" ContentSource="Header" Margin="10,5" VerticalAlignment="Center"
                                               RecognizesAccessKey="True" />
-                            <TextBlock Grid.Column="2" Text="{TemplateBinding InputGestureText}" Margin="16,0,10,0"
+                            <TextBlock x:Name="Shortcut" Grid.Column="2" Text="{TemplateBinding InputGestureText}" Margin="16,0,10,0"
                                        VerticalAlignment="Center" Foreground="{DynamicResource MutedTextBrush}" />
                             <Path x:Name="Arrow" Grid.Column="3" Margin="0,0,8,0" VerticalAlignment="Center"
                                   Data="M 0,0 L 4,4 L 0,8 Z" Fill="{DynamicResource MutedTextBrush}" Visibility="Collapsed" />
@@ -526,7 +526,7 @@
                                    IsOpen="{TemplateBinding IsSubmenuOpen}">
                                 <Border Background="{DynamicResource PanelAltBrush}" BorderBrush="{DynamicResource BorderBrush}"
                                         BorderThickness="1" CornerRadius="4" Padding="2" MaxHeight="600">
-                                    <ScrollViewer>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
                                         <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
                                     </ScrollViewer>
                                 </Border>
@@ -535,6 +535,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Role" Value="TopLevelHeader">
+                            <Setter TargetName="Shortcut" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="PART_Popup" Property="Placement" Value="Bottom" />
                         </Trigger>
                         <Trigger Property="Role" Value="TopLevelItem">
@@ -574,7 +575,7 @@
                 <ControlTemplate TargetType="ContextMenu">
                     <Border Background="{DynamicResource PanelAltBrush}" BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="1" CornerRadius="4" Padding="2" MaxHeight="620">
-                        <ScrollViewer>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <StackPanel IsItemsHost="True" />
                         </ScrollViewer>
                     </Border>
@@ -590,11 +591,14 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Separator">
-                    <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="{TemplateBinding Margin}" />
+                    <Border Height="1" Background="{DynamicResource BorderBrush}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!-- Menus look their separators up by this key, not by type -->
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator" BasedOn="{StaticResource {x:Type Separator}}" />
 
     <!-- Grid splitter -->
     <Style TargetType="GridSplitter">

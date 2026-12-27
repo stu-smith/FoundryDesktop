@@ -23,7 +23,7 @@ use the code, but it names the four apps and shows their icons, so it is not a g
 ## Using it
 
 ```xml
-<PackageReference Include="WhiteLightRising.Foundry.Desktop" Version="0.1.0" />
+<PackageReference Include="WhiteLightRising.Foundry.Desktop" Version="0.2.0" />
 ```
 
 ```csharp
