@@ -10,7 +10,8 @@ namespace WhiteLightRising.Foundry;
 /// <param name="About">What an agent can do with the app, in a sentence or two.</param>
 /// <param name="Example">Something to ask an agent for, to try it out. It should name the server.</param>
 /// <param name="CommandStaysPut">True if the command still works after an update or a move, as a Store app's alias does.</param>
-public sealed record ConnectAgentOptions(McpServerEntry Server, string About, string Example, bool CommandStaysPut = false);
+/// <param name="LoadsSavedChanges">True if the app loads a project again when an agent saves the one that is open.</param>
+public sealed record ConnectAgentOptions(McpServerEntry Server, string About, string Example, bool CommandStaysPut = false, bool LoadsSavedChanges = false);
 
 /// <summary>
 /// Adds the app's MCP server to Claude Code or Claude Desktop, or gives what another agent needs. It
@@ -32,7 +33,9 @@ public sealed class ConnectAgentWindow : Window
 
         StackPanel body = new() { Margin = new Thickness(24, 20, 24, 8) };
         body.Children.Add(Words(options.About, muted: false));
-        body.Children.Add(Words("The agent starts its own copy in the background, without a window. It does not change what you have open here.", top: 6));
+        body.Children.Add(Words("The agent starts its own copy in the background, without a window. " + (options.LoadsSavedChanges
+            ? "If it saves the project you have open, the new version is loaded here."
+            : "It does not change what you have open here."), top: 6));
 
         body.Children.Add(Heading("CLAUDE"));
         body.Children.Add(_agents);

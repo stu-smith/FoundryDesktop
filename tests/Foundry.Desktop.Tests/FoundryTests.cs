@@ -105,6 +105,23 @@ public class FoundryTests
             Assert.DoesNotContain(Descendants(window).OfType<TextBlock>(), text => text.Text.Contains("press Update"));
         });
 
+        TreeViewItem group = new() { Header = "Group", IsExpanded = true, Items = { new TreeViewItem { Header = "Layer" } } };
+        ComboBox typed = new() { IsEditable = true, Text = "Segoe UI", ItemsSource = new[] { "Arial", "Segoe UI" } };
+        ComboBox picked = new() { ItemsSource = new[] { "Arial", "Segoe UI" }, SelectedIndex = 1 };
+        Window controls = new() { Content = new StackPanel { Children = { new TreeView { Items = { group } }, typed, picked } } };
+        Answer(() => { controls.ShowDialog(); return 0; }, null, window =>
+        {
+            Assert.Equal(2, Descendants(window).OfType<ContentPresenter>().Count(c => c.Name == "PART_Header" && c.IsVisible));
+            TextBox box = Assert.Single(Descendants(window).OfType<TextBox>(), b => b.IsVisible);
+            Assert.Equal("Segoe UI", box.Text);
+            box.Text = "Arial";
+            Assert.Equal(("Arial", 0), (typed.Text, typed.SelectedIndex));
+        });
+
+        ScrollViewer tall = new() { Width = 100, Height = 100, Content = new Border { Width = 50, Height = 100_000 } };
+        Answer(() => { new Window { Content = tall }.ShowDialog(); return 0; }, null, window =>
+            Assert.Contains(Descendants(window).OfType<System.Windows.Controls.Primitives.Thumb>(), thumb => thumb.IsVisible && thumb.ActualHeight >= 20));
+
         Window placed = new() { WindowStartupLocation = WindowStartupLocation.CenterScreen, MinWidth = 300 };
         new WindowPlacement(double.NaN, 0, 200, 400, true).ApplyTo(placed);
         Assert.Equal((300, 400, WindowState.Maximized), (placed.Width, placed.Height, placed.WindowState));
