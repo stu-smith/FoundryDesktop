@@ -8,7 +8,7 @@ namespace WhiteLightRising.Foundry;
 /// <summary>What the app is, its version, and the other three apps, each a link to its page on the website.</summary>
 public static class AboutWindow
 {
-    private const string Website = "https://whitelightrising.com";
+    internal const string Website = "https://whitelightrising.com";
 
     /// <param name="notices">Credits and licences to show at the press of a button; null if the app has none to show.</param>
     public static void Show(Window? owner, FoundryApp app, string version, string? notices = null)

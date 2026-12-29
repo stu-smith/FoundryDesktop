@@ -16,6 +16,7 @@ use the code, but it names the four apps and shows their icons, so it is not a g
 | `SettingsWindow` | Appearance, the app's own sections, AI agents, folders; changes apply as they are made |
 | `ConnectAgentWindow` | Adds the app's MCP server to Claude Code or Claude Desktop, updates or removes it; the command and JSON for other agents |
 | `AboutWindow` | Version, the four apps with links to their pages, credits |
+| `ContactPage` | Opens the website's contact page, for the Help menu |
 | `MessageDialog` | Messages, confirm, save changes?, a line of text, text to copy; in place of `MessageBox` |
 | `WindowPlacement` | A window's place and size for the settings file, put back only where it can be reached |
 | `FoundryIcons` | The toolbar's glyphs, for the `ToolButton`, `ToolIcon` and `ToolDivider` styles |
@@ -23,7 +24,7 @@ use the code, but it names the four apps and shows their icons, so it is not a g
 ## Using it
 
 ```xml
-<PackageReference Include="WhiteLightRising.Foundry.Desktop" Version="0.3.0" />
+<PackageReference Include="WhiteLightRising.Foundry.Desktop" Version="0.3.1" />
 ```
 
 ```csharp
